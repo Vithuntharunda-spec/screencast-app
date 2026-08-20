@@ -1,0 +1,12 @@
+{
+  "name": "screen-mirror-server",
+  "version": "1.0.0",
+  "description": "Receives phone screen frames over WebSocket and relays them to a browser viewer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

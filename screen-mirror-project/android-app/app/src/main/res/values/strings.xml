@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ScreenCast</string>
+    <string name="app_tagline">Cast your phone screen to your laptop</string>
+    <string name="btn_stop">Stop Streaming</string>
+    <string name="btn_enable_control">Enable Remote Control</string>
+    <string name="accessibility_description">Allows your laptop to remotely control this phone — tap, swipe, and press buttons</string>
+    <string name="notif_boot">Running in background — tap to enable screen mirroring</string>
+    <string name="notif_streaming">Streaming your screen and files to your laptop</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ScreenCast" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/wa_header</item>
+        <item name="colorPrimaryVariant">@color/wa_header_dark</item>
+        <item name="colorOnPrimary">@color/wa_white</item>
+        <item name="android:windowBackground">@color/wa_bg</item>
+        <item name="android:statusBarColor">@color/wa_header_dark</item>
+        <item name="android:navigationBarColor">@color/wa_white</item>
+    </style>
+
+    <!-- Reuse references from old code -->
+    <style name="Widget.ScreenCast.Button.Outline" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/wa_divider</item>
+        <item name="android:textColor">@color/wa_text_grey</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+    <style name="Widget.ScreenCast.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:backgroundTint">@color/wa_green</item>
+        <item name="android:textColor">@color/wa_white</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+</resources>

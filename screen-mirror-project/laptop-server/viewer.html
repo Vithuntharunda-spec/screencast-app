@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phone Screen Mirror</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #screen {
+    max-width: 100%;
+    max-height: 100vh;
+    border: 2px solid #333;
+    border-radius: 8px;
+  }
+  #status {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    color: #0f0;
+    font-family: monospace;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div id="status">Connecting...</div>
+  <img id="screen" alt="Waiting for phone stream..." />
+
+<script>
+  const img = document.getElementById('screen');
+  const status = document.getElementById('status');
+  const wsUrl = `ws://${location.hostname}:${location.port || 8080}/?viewer=1`;
+  let currentUrl = null;
+
+  function connect() {
+    const ws = new WebSocket(wsUrl);
+    ws.binaryType = 'arraybuffer';
+
+    ws.onopen = () => { status.textContent = 'Connected - waiting for frames'; };
+    ws.onclose = () => {
+      status.textContent = 'Disconnected - retrying in 2s';
+      setTimeout(connect, 2000);
+    };
+    ws.onerror = () => ws.close();
+
+    ws.onmessage = (event) => {
+      const blob = new Blob([event.data], { type: 'image/jpeg' });
+      const url = URL.createObjectURL(blob);
+      img.src = url;
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = url;
+      status.textContent = 'Streaming';
+    };
+  }
+
+  connect();
+</script>
+</body>
+</html>
